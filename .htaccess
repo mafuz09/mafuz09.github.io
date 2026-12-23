@@ -1,0 +1,16 @@
+ErrorDocument 404 /404.html
+<IfModule mod_alias.c>
+# Addresses the old site used
+RedirectMatch 301 ^/pricing/?$ /for-brands/
+RedirectMatch 301 ^/(cancellation-and-refund-policy|terms-and-conditions)/?$ /contact-us/
+RedirectMatch 301 ^/home/?$ /
+RedirectMatch 301 ^/(feed|category/.*|author/.*)$ /blog/
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(webp|png|jpg|svg|woff2)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.(html|js|css|csv)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
